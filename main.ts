@@ -31,6 +31,12 @@ if (EXCUSE.length < 1 || EXCUSE.length > 160 || EXCUSE.trim().length === 0) {
   throw new Error(`entry must be 1-160 characters, got ${EXCUSE.length}`);
 }
 
+// Guard: the gate requires exactly one line — reject any line break,
+// otherwise a stray newline would silently break the single-line entry.
+if (EXCUSE.includes("\n") || EXCUSE.includes("\r")) {
+  throw new Error("entry must be a single line, got a line break");
+}
+
 const dest = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // In the grader /output is a mount point: create it when it is missing,
